@@ -48,7 +48,7 @@ export default function SiteHeader({ active }: { active: string }) {
   return <>
     <header className="header"><Link className="logo" href="/">FOOTBALL DATA</Link><nav aria-label="주 메뉴" className={styles.nav}>
       {links.map((link) => <Link key={link.href} href={link.href} className={active === link.href ? 'active' : undefined} aria-current={active === link.href ? 'page' : undefined}>{link.label}</Link>)}
-      <a href="#">본전 뽑았나?</a><a href="#">라부 예측</a>
+      <Link href="/transfer-value" className={active === '/transfer-value' ? 'active' : undefined} aria-current={active === '/transfer-value' ? 'page' : undefined}>이적료 너머</Link><a href="#">라부 예측</a>
       {user ? <div className={styles.account}><Link href="/profile" className={styles.profileLink} aria-current={active === '/profile' ? 'page' : undefined}><UserIdentity /></Link><button disabled={busy} onClick={logout}>로그아웃</button></div> : <div className={styles.authActions}>
         <button className={styles.signup} disabled={loading || busy} onClick={() => open('signup')}>회원가입</button>
         <button className={styles.login} lang="ko" translate="no" disabled={loading || busy} onClick={() => open('login')}>로그인</button>
